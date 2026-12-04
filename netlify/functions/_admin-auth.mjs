@@ -46,7 +46,7 @@ export async function requireAdmin(event) {
   }
   const activeRole = adminRecord?.active !== false ? String(adminRecord?.role || '') : ''
   if (activeRole && ACCEPTED_ADMIN_ROLES.has(activeRole)) {
-    return { ok: true, userId: user.id, role: activeRole, projectRef: ref }
+    return { ok: true, userId: user.id, email: String(user.email || '').toLowerCase(), role: activeRole, projectRef: ref }
   }
 
   const membershipUrl = `${url}/rest/v1/tenant_memberships?user_id=eq.${encodeURIComponent(user.id)}&role=in.(super_admin,admin,operator)&select=role&limit=1`
@@ -57,7 +57,7 @@ export async function requireAdmin(event) {
 
   const membershipRole = String(memberships[0]?.role || '')
   if (membershipRole && ACCEPTED_ADMIN_ROLES.has(membershipRole)) {
-    return { ok: true, userId: user.id, role: membershipRole, projectRef: ref }
+    return { ok: true, userId: user.id, email: String(user.email || '').toLowerCase(), role: membershipRole, projectRef: ref }
   }
 
   const diagnostic = adminRecord?.active === false

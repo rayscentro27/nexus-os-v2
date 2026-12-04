@@ -40,6 +40,8 @@ const PAGE_LABELS: Record<PageId, string> = {
   'trading-engine': 'Trading',
   systems: 'Systems',
   nova: 'Nova',
+  connect: 'Nexus Connect',
+  media: 'Media',
   clients: 'Clients',
   documents: 'Documents',
   'development-labs': 'Development / Labs',

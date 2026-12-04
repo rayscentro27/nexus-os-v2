@@ -247,6 +247,8 @@ export const PAGE_NOVA_GREETINGS: Record<PageId, { greeting: string; subtitle: s
     greeting: 'REA workspace active. Inspect durable REA_EXECUTION jobs, evidence and results. Submit new REA work through Nova.',
     subtitle: 'Reverse Engineering & Analysis · Contabo Harness',
   },
+  connect: { greeting: 'Nexus Connect provides live account authorization and provider verification.', subtitle: 'Provider Identity · Entitlement · Department Grants' },
+  media: { greeting: 'Media operations reads the canonical Nexus Digital Portfolio.', subtitle: 'Existing Media Properties & Operations' },
 };
 
 const PAGE_QUICK_ACTIONS: Record<PageId, string[]> = {
@@ -262,6 +264,8 @@ const PAGE_QUICK_ACTIONS: Record<PageId, string[]> = {
   'trading-engine': ['Check Wick Sequence Breakout v1', 'Verify paper-only guardrails'],
   systems: ['Check Oracle workload policy', 'Which services have blockers?'],
   nova: ['What needs my attention right now?', 'Status of The 6:12 AM Quiet Ritual', 'Why is live checkout blocked?', 'Check Trading R1 & Systems health'],
+  connect: ['Check Nous authorization state', 'List available provider capabilities'],
+  media: ['List canonical Media properties', 'Check Media portfolio state'],
   clients: ['Show pilot vs demo clients'],
   documents: ['List Holiday Mug evidence files'],
   'development-labs': ['Which lab experiments are validated?'],

@@ -18,7 +18,9 @@ export type PageId =
   | 'settings'
   | 'operations'
   | 'existing-business'
-  | 'rea';
+  | 'rea'
+  | 'connect'
+  | 'media';
 
 export type NovaState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'working';
 
