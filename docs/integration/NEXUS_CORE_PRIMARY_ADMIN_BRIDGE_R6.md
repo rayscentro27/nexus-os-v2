@@ -28,7 +28,15 @@ Generate a new pair in the approved secure provisioning session. Do not place ke
 
 Pre-release verification is performed with local keys, isolated provider fixtures, unit tests, typechecking/build, and an authenticated browser fixture using a synthetic primary Admin session. No production credential, migration, or deployment is part of this branch work.
 
-The production release requires the owner's release approval after CI verifies both branches. Provision the matching keypair using the protected channels, then deploy the primary Admin and Core code in the coordinated deployment window. Validate active primary Admin login, route allowlist, signature/method/path/body rejection, Connect directory, Nous authorization action, each department read panel, Media portfolio, existing Kaggle/Colab state, and Creative Studio. Roll back application revisions and remove the bridge keypair if checks fail.
+The coordinated production release is one owner approval covering both PRs, the key pair, and the sequence below. Feature-branch verification is local; the Core `verify` deployment workflow is main-only and was not dispatched. Primary Admin PR checks only run Netlify preview rule checks, not the production release.
+
+1. Approve both PRs and generate a fresh P-256 pair in the protected provisioning session.
+2. Provision the public key in Core and the private key in the primary Admin Netlify function environment. Preserve all existing secrets and credentials.
+3. Merge/deploy the Core verifier first; verify health and existing Core Admin/Kaggle/Colab access. The new BFF cannot work until this verifier is active.
+4. Merge/deploy the Admin application; verify authenticated company navigation, the Connect directory, department panels, Media properties, and Creative Studio.
+5. As a separate owner decision, start Nous Portal authorization from the authenticated Connect page and complete the official provider consent. Confirm the browser shows safe pending/verified state; assign departmental capability grants only through their distinct owner action.
+
+If checks fail, roll back the Admin application first, then remove the bridge key pair and roll back the Core verifier if necessary. Do not roll back unrelated Core or OS2 changes. Validate active primary Admin login, request signature/method/path/body rejection, Connect directory, Nous action, each department read panel, Media portfolio, existing Kaggle/Colab state, and Creative Studio. No production action has been performed in this branch work.
 
 ### R6 branch evidence
 
