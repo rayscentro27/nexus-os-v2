@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const projectRef = 'primary-admin-fixture'
+const projectRef = process.env.E2E_SUPABASE_PROJECT_REF || 'primary-admin-fixture'
 const session = {
   access_token: 'fixture-primary-admin-access-token', refresh_token: 'fixture-refresh-token', token_type: 'bearer',
   expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600,
@@ -10,8 +10,8 @@ const session = {
 test('authenticated company Admin exposes Nexus Connect, starts the Nous authorization flow, and opens Media', async ({ page }) => {
   test.setTimeout(120_000)
   await page.addInitScript(({ projectRef, session }) => localStorage.setItem(`sb-${projectRef}-auth-token`, JSON.stringify(session)), { projectRef, session })
-  await page.route(`https://${projectRef}.supabase.co/auth/v1/user**`, route => route.fulfill({ json: session.user }))
-  await page.route(`https://${projectRef}.supabase.co/rest/v1/admin_users**`, route => route.fulfill({ json: [{ id: session.user.id, role: 'admin', active: true }] }))
+  await page.route('**/auth/v1/user**', route => route.fulfill({ json: session.user }))
+  await page.route('**/rest/v1/admin_users**', route => route.fulfill({ json: [{ id: session.user.id, role: 'admin', active: true }] }))
   await page.route('**/.netlify/functions/admin-nexus-state', route => route.fulfill({ json: { areas: {}, generated_at: new Date().toISOString(), age_seconds: 0, freshness: 'LIVE' } }))
   const requests: string[] = []
   await page.route('**/.netlify/functions/nexus-core-bridge', async route => {
