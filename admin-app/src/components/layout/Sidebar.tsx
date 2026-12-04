@@ -17,6 +17,8 @@ import {
   Users,
   FileText,
   FlaskConical,
+  Plug,
+  Film,
   ShieldCheck,
   Settings,
   PanelLeftClose,
@@ -54,6 +56,8 @@ const PRIMARY_NAV: NavDef[] = [
   { id: 'trading-engine', label: 'Trading', icon: TrendingUp, depts: ['Trading'], staticSub: 'Paper' },
   { id: 'systems', label: 'Systems', icon: Server, depts: ['Systems'] },
   { id: 'nova', label: 'Nova', icon: Sparkles },
+  { id: 'connect', label: 'Nexus Connect', icon: Plug },
+  { id: 'media', label: 'Media', icon: Film },
 ];
 
 const SECONDARY_NAV: NavDef[] = [

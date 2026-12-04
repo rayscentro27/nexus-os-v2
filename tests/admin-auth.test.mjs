@@ -25,14 +25,14 @@ describe('requireAdmin role resolution', () => {
     const calls = []
     vi.stubGlobal('fetch', vi.fn(async (url, options) => {
       calls.push({ url: String(url), options })
-      if (String(url).includes('/auth/v1/user')) return response({ id: 'user-ray' })
+      if (String(url).includes('/auth/v1/user')) return response({ id: 'user-ray', email: 'Admin@Example.com' })
       if (String(url).includes('/admin_users?')) return response([{ role: 'admin', active: true }])
       throw new Error('unexpected request')
     }))
 
     const { requireAdmin } = await import('../netlify/functions/_admin-auth.mjs')
     const result = await requireAdmin({ headers: { authorization: 'Bearer test-session' } })
-    expect(result).toMatchObject({ ok: true, userId: 'user-ray', role: 'admin', projectRef: 'iqjwgpnujbeoyaeuwehj' })
+    expect(result).toMatchObject({ ok: true, userId: 'user-ray', email: 'admin@example.com', role: 'admin', projectRef: 'iqjwgpnujbeoyaeuwehj' })
     expect(calls).toHaveLength(2)
     expect(calls[0].options.headers.authorization).toBe('Bearer test-session')
     expect(calls[1].options.headers.authorization).toBe('Bearer test-server-secret')

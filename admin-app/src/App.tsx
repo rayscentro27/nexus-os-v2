@@ -22,6 +22,9 @@ import { SettingsPage } from './pages/SettingsPage';
 import { OperationsPage } from './pages/OperationsPage';
 import { ExistingBusinessPage } from './pages/ExistingBusinessPage';
 import { ReaPage } from './pages/ReaPage';
+import { NexusConnectPage } from './pages/NexusConnectPage';
+import { MediaPage } from './pages/MediaPage';
+import { CoreDepartmentService } from './components/live/CoreDepartmentService';
 import { LivePageBanner, LiveGate } from './components/live/LivePageBanner';
 
 const PageRenderer: React.FC = () => {
@@ -31,6 +34,7 @@ const PageRenderer: React.FC = () => {
       <LiveGate />
       <LivePageBanner page={currentPage} />
       <PageBody />
+      <CoreDepartmentService page={currentPage} />
     </>
   );
 };
@@ -79,6 +83,10 @@ const PageBody: React.FC = () => {
       return <ExistingBusinessPage />;
     case 'rea':
       return <ReaPage />;
+    case 'connect':
+      return <NexusConnectPage />;
+    case 'media':
+      return <MediaPage />;
     default:
       return <CommandCenterPage />;
   }
