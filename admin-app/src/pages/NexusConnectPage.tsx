@@ -57,7 +57,7 @@ export const NexusConnectPage: React.FC = () => {
           <div className="mt-1 text-slate-600">Capabilities: {Array.isArray(status?.capabilities) ? status.capabilities.join(', ') : 'Awaiting connection verification'}</div>
         </div>
         <button data-testid="nous-authorize" onClick={() => void startNous()} disabled={busy || status?.authorization_state === 'PORTAL_SESSION_PRESENT'} className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{status?.authorization_state === 'PORTAL_SESSION_PRESENT' ? 'Account already connected' : 'Start Nous authorization'}</button>
-        {authorization && <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm" data-testid="nous-authorization-result">
+        {authorization !== null && <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm" data-testid="nous-authorization-result">
           <div className="font-semibold">{String(authResult?.state ?? 'Authorization started')}</div>
           {verifiedNousUrl && <a href={verifiedNousUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-blue-700 underline">Open Nous Portal authorization</a>}
           {typeof authResult?.user_code === 'string' && <p className="mt-2">Enter code: <code className="rounded bg-white px-2 py-1 font-bold tracking-wider">{authResult.user_code}</code></p>}
